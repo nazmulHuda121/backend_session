@@ -1,8 +1,11 @@
-const express = require('express');
-const cors = require('cors');
-const { MongoClient, ServerApiVersion } = require('mongodb');
+import express from 'express';
+import dotenv from 'dotenv';
+dotenv.config();
+import cors from 'cors';
+import { MongoClient, ServerApiVersion } from 'mongodb';
+
 const app = express();
-const port = process.env.PORT || 3000;
+const port = process.env.PORT || 5000;
 
 //Middleware to parse JSON bodies
 app.use(cors());
@@ -11,8 +14,7 @@ app.use(express.json());
 // backend_session
 // WTSA4uzTwvsY9jPZ
 
-const uri =
-  'mongodb+srv://backend_session:WTSA4uzTwvsY9jPZ@cluster0.wbbieaf.mongodb.net/?appName=Cluster0';
+const uri = process.env.DATABASE_URL;
 
 // Create a MongoClient with a MongoClientOptions object to set the Stable API version
 const client = new MongoClient(uri, {
@@ -33,17 +35,6 @@ async function run() {
   try {
     // Connect the client to the server	(optional starting in v4.7)
     await client.connect();
-
-    // create a database and collection
-    const backendDB = client.db('backend_session');
-    const usersCollection = backendDB.collection('users');
-
-    // Insert a document into the collection
-    app.post('/users', async (req, res) => {
-      const user = req.body;
-      const result = await usersCollection.insertOne(user);
-      res.send(result);
-    });
 
     // Send a ping to confirm a successful connection
     await client.db('admin').command({ ping: 1 });
