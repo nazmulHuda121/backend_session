@@ -36,6 +36,10 @@ async function run() {
     // Connect the client to the server	(optional starting in v4.7)
     await client.connect();
 
+    // create a database and some collection
+    const userDB = client.db('userdb');
+    const userCollection = userDB.collection('users');
+
     // Send a ping to confirm a successful connection
     await client.db('admin').command({ ping: 1 });
     console.log(
